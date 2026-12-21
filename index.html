@@ -48,7 +48,7 @@ dialog{background:#121c2e;color:var(--text);border:1px solid var(--line);border-
 .settings-section{padding:14px 0;border-bottom:1px solid var(--line)}.settings-section:last-of-type{border-bottom:0}.settings-section h3{font-size:14px;margin:0 0 8px}.notice{border-left:3px solid var(--orange);padding:9px 11px;background:#29271f;border-radius:8px;font-size:12px;color:#f7d9aa;margin:10px 0}
 footer{text-align:center;color:#64748b;font-size:10px;padding:24px 0}
 @media(min-width:600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero-top{height:190px}}
-@media(max-width:420px){.home-head-actions{gap:4px}.home-head-actions .btn{padding:8px 7px;font-size:11px}.calendar-legend{grid-template-columns:repeat(2,minmax(0,1fr))}}\n
+@media(max-width:420px){.home-head-actions{gap:4px}.home-head-actions .btn{padding:8px 7px;font-size:11px}.calendar-legend{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px 4px}.calendar-legend span{font-size:10px;letter-spacing:-.03em}}\n
 .stat-tap{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;appearance:none;-webkit-appearance:none}
 .stat-tap:active{transform:scale(.985);border-color:var(--lime)}
 .stat-tap:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
@@ -164,17 +164,17 @@ h2{font-size:15px;font-weight:650;letter-spacing:.01em}
 <main class="wrap">
 <section id="home" class="screen active">
  <div class="row"><div><h1>ホーム</h1><div class="small">今日の飼育ステータス</div></div><div class="home-head-actions"><button class="btn" onclick="openTileSettings()">項目を編集</button><button class="btn primary" onclick="openPetForm()">＋ 個体追加</button></div></div>
- <div id="homePetTabs" class="pet-tabs" role="tablist" aria-label="表示する個体"></div><div id="homePets" aria-live="polite"></div>
+ <label class="field" for="homeOwnerFilter">飼い主</label><select id="homeOwnerFilter" onchange="selectHomeOwner(this.value)"></select><div id="homePetTabs" class="pet-tabs" role="tablist" aria-label="表示する個体"></div><div id="homePets" aria-live="polite"></div>
  <div class="card"><div class="row"><h2>📅 今日・これからの予定</h2><button class="btn ghost" onclick="show('calendar')">一覧 →</button></div><div id="upcoming"></div></div>
 </section>
 <section id="pets" class="screen"><div class="row"><h1>個体一覧</h1><button id="addPetButton" class="btn primary" onclick="openPetForm()">＋ 追加</button></div><div id="petList"></div></section>
 <section id="environment" class="screen"><div class="row"><div><h1>飼育環境</h1><div class="small">ケージ・保温器具・床材などの管理</div></div><button class="btn primary" onclick="openEnvironmentForm()">＋ 環境を編集</button></div><div id="environmentList"></div></section>
 <section id="records" class="screen"><h1>飼育記録</h1><div class="card"><label class="field">個体</label><select id="recordPetFilter" onchange="renderRecords()"></select><label class="field">記録の種類</label><select id="recordTypeFilter" onchange="renderRecords()"><option value="">すべて</option><option>測定</option><option value="給餌">ごはん</option><option>脱皮</option><option>排泄</option><option>温度</option><option>湿度</option><option>お掃除</option><option>健康・通院</option><option>その他</option></select></div><div id="recordList"></div></section>
-<section id="calendar" class="screen"><h1>カレンダー</h1><div class="card"><div class="calendar-legend"><span>🍽️ 給餌</span><span>🐍 脱皮</span><span>💩 排泄</span><span>⚖️ 測定</span><span>🌡️ 温湿度</span><span>🩺 健康</span><span>🎂 誕生日</span><span>🏠 お迎え記念日</span></div><div class="row"><button class="btn" onclick="changeMonth(-1)">‹</button><strong id="monthTitle"></strong><button class="btn" onclick="changeMonth(1)">›</button></div><div id="calendarGrid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px"></div></div></section>
+<section id="calendar" class="screen"><h1>カレンダー</h1><div class="card"><label class="field" for="calendarOwnerFilter">飼い主</label><select id="calendarOwnerFilter" onchange="selectCalendarOwner(this.value)"></select><div id="calendarPetTabs" class="pet-tabs" role="tablist" aria-label="カレンダーの個体"></div><div class="calendar-legend"><span>🍽️ 給餌</span><span>🐍 脱皮</span><span>💩 排泄</span><span>⚖️ 測定</span><span>🌡️ 温湿度</span><span>🩺 健康</span><span>🎂 誕生日</span><span>🏠 お迎え日</span></div><div class="row"><button class="btn" onclick="changeMonth(-1)">‹</button><strong id="monthTitle"></strong><button class="btn" onclick="changeMonth(1)">›</button></div><div id="calendarGrid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px"></div></div></section>
 </main>
-<nav aria-label="メインメニュー"><button class="active" data-screen="home" onclick="show('home')" aria-label="ホーム"><b>🏠</b>ホーム</button><button data-screen="pets" onclick="show('pets')" aria-label="個体"><b>🐍</b>個体</button><button data-screen="environment" onclick="show('environment')" aria-label="飼育環境"><b>🏡</b>環境</button><button data-screen="calendar" onclick="show('calendar')" aria-label="カレンダー"><b>📅</b>予定</button><button data-screen="records" onclick="show('records')" aria-label="飼育記録"><b>📝</b>記録</button></nav>
+<nav aria-label="メインメニュー"><button class="active" data-screen="home" onclick="show('home')" aria-label="ホーム"><b>🏠</b>ホーム</button><button data-screen="pets" onclick="show('pets')" aria-label="個体"><b>🐍</b>個体</button><button data-screen="calendar" onclick="show('calendar')" aria-label="カレンダー"><b>📅</b>予定</button><button data-screen="records" onclick="show('records')" aria-label="飼育記録"><b>📝</b>記録</button><button data-screen="environment" onclick="show('environment')" aria-label="飼育環境"><b>🏡</b>環境</button></nav>
 <dialog id="tileDialog"><button class="close" onclick="closeDialog('tileDialog')">×</button><h2>ホームの表示項目</h2><p class="small">表示したい項目をオンにしてください。変更はすぐにホームへ反映されます。</p><div id="tileSwitches"></div><button class="btn full" style="margin-top:14px" onclick="closeDialog('tileDialog')">閉じる</button></dialog>
-<dialog id="petDialog"><button class="close" onclick="closeDialog('petDialog')">×</button><h2>個体データ</h2><form id="petForm"><input type="hidden" id="petId"><label class="field">名前 *</label><input id="petName" required placeholder="例：ククルカン"><label class="field">種類</label><input id="petSpecies" placeholder="例：ボールパイソン"><div class="grid pet-date-grid"><div><label class="field">性別</label><select id="petSex"><option>不明</option><option>♀</option><option>♂</option></select></div><div><label class="field">お迎え日</label><input id="petArrival" type="date" min="0001-01-01" max="9999-12-31"></div></div><label class="field">誕生日（分かる場合）</label><input id="petBirthday" type="date" min="0001-01-01" max="9999-12-31"><label class="field">モルフ・品種</label><input id="petMorph" placeholder="任意"><label class="field">写真</label><input id="petPhoto" type="file" accept="image/*"><img id="petPhotoPreview" class="photo-preview" hidden><label class="field">プロフィールメモ</label><textarea id="petNotes"></textarea><button class="btn primary full" type="submit">保存する</button></form></dialog>
+<dialog id="petDialog"><button class="close" onclick="closeDialog('petDialog')">×</button><h2>個体データ</h2><form id="petForm"><input type="hidden" id="petId"><label class="field">名前 *</label><input id="petName" required placeholder="例：ククルカン"><label class="field">種類</label><input id="petSpecies" placeholder="例：ボールパイソン"><div class="grid pet-date-grid"><div><label class="field">性別</label><select id="petSex"><option>不明</option><option>♀</option><option>♂</option></select></div><div><label class="field">飼い主</label><select id="petOwnerId"></select></div></div><label class="field">モルフ・品種</label><input id="petMorph" placeholder="任意"><div class="grid pet-date-grid"><div><label class="field">お迎え日</label><input id="petArrival" type="date" min="0001-01-01" max="9999-12-31"></div><div><label class="field">誕生日（分かる場合）</label><input id="petBirthday" type="date" min="0001-01-01" max="9999-12-31"></div></div><label class="field">購入店舗</label><input id="petPurchaseStore" placeholder="ショップ名・店舗名"><label class="field">写真</label><input id="petPhoto" type="file" accept="image/*"><img id="petPhotoPreview" class="photo-preview" hidden><label class="field">プロフィールメモ</label><textarea id="petNotes"></textarea><button class="btn primary full" type="submit">保存する</button></form></dialog>
 <dialog id="petPhotoDialog"><button class="close" onclick="closeDialog('petPhotoDialog')">×</button><h2>プロフィール写真を編集</h2><div class="small" id="petPhotoEditName"></div><form id="petPhotoForm"><input type="hidden" id="petPhotoEditId"><label class="field">写真を選択</label><input id="petPhotoEditFile" type="file" accept="image/jpeg,image/png,image/webp"><img id="petPhotoEditPreview" class="photo-preview" hidden><button class="btn primary full" type="submit">写真を保存</button></form></dialog>
 <dialog id="environmentDialog"><button class="close" onclick="closeDialog('environmentDialog')">×</button><h2>飼育環境を編集</h2><form id="environmentForm"><input type="hidden" id="envPetId"><div class="small" id="envPetName"></div><h3>ケージ・飼育容器</h3><label class="field">種類・製品名</label><input id="envCage" placeholder="例：レプタイルボックス"><label class="field">サイズ・寸法（cm）</label><div class="grid dimension-grid"><div><label class="field">幅</label><input id="envCageWidth" type="number" step="0.1" placeholder="幅"></div><div><label class="field">奥行</label><input id="envCageDepth" type="number" step="0.1" placeholder="奥行"></div><div><label class="field">高さ</label><input id="envCageHeight" type="number" step="0.1" placeholder="高さ"></div></div><label class="field">素材・特徴</label><input id="envCageMaterial" placeholder="例：プラスチック製、通気口あり"><h3>保温・温湿度管理</h3><label class="field">保温器具</label><input id="envHeater" placeholder="例：パネルヒーター"><label class="field">サーモスタット</label><input id="envThermostat" placeholder="製品名・設定温度など"><label class="field">目標温度・湿度</label><div class="grid"><div><label class="field">温度</label><input id="envTargetTemp" placeholder="例：ホット 31℃"></div><div><label class="field">湿度</label><input id="envTargetHumidity" placeholder="例：60〜70％"></div></div><h3>レイアウト・用品</h3><label class="field">床材</label><input id="envSubstrate" placeholder="使用している床材"><label class="field">シェルター</label><input id="envHide" placeholder="種類・素材・設置場所"><label class="field">水入れ</label><input id="envWater" placeholder="大きさ・種類など"><label class="field">照明・UVB</label><input id="envLighting" placeholder="使用している場合"><label class="field">その他の設備・レイアウト</label><textarea id="envOther" placeholder="登り木、温湿度計、目隠しなど"></textarea><label class="field">環境メモ</label><textarea id="envNotes" placeholder="配置や変更履歴、気になることなど"></textarea><button class="btn primary full" type="submit">環境を保存</button></form></dialog>
 <dialog id="recordDialog"><button class="close" onclick="closeDialog('recordDialog')">×</button><h2 id="recordDialogTitle">飼育記録を追加</h2><form id="recordForm"><input type="hidden" id="recordId"><label class="field">個体 *</label><select id="rPet" required></select><label class="field">記録タイプ</label><select id="rType" onchange="recordFields()"><option>測定</option><option value="給餌">ごはん</option><option>脱皮</option><option>排泄</option><option>温度</option><option>湿度</option><option>お掃除</option><option>健康・通院</option><option>その他</option></select><label class="field">日時</label><input id="rDate" type="datetime-local" required min="0001-01-01T00:00" max="9999-12-31T23:59"><div id="dynamicFields"></div><label class="field">メモ</label><textarea id="rNotes" placeholder="気づいたこと、様子など"></textarea><label class="field">写真（任意）</label><input id="rPhoto" type="file" accept="image/*"><button class="btn primary full" type="submit">記録を保存</button></form></dialog>
@@ -203,8 +203,9 @@ const GUEST_ROLE_KEY='reptileNoteGuestRole_v1';
 const GUEST_NAME_KEY='reptileNoteGuestName_v1';
 const CLOUD_BOOTSTRAP_PREFIX='reptileNoteCloudBootstrap_v1:';
 function guestSessionToken(){return localStorage.getItem(GUEST_TOKEN_KEY)||sessionStorage.getItem('reptileNoteGuestSessionToken')||'';}
-function guestSessionActive(){return !!guestSessionToken();}
-let db={pets:[],records:[],events:[],galleryPhotos:[]};let monthCursor=new Date();let selectedPhoto=null,selectedRecordPhoto=null;
+function ownerSessionToken(){return sessionStorage.getItem('reptileNoteOwnerSessionToken')||localStorage.getItem(OWNER_TOKEN_KEY)||'';}
+function guestSessionActive(){return !!guestSessionToken()&&!ownerSessionToken();}
+let db={pets:[],records:[],events:[],galleryPhotos:[]};let monthCursor=new Date();let selectedPhoto=null,selectedRecordPhoto=null;let workspaceMembers=[];let homeOwnerId='';let calendarOwnerId='';let calendarPetId='';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function maybeShowFirstSetup(){
@@ -347,11 +348,11 @@ async function joinSharedWorkspace(){
   sessionStorage.setItem('reptileNoteGuestSessionToken',guestToken);
   sessionStorage.setItem('reptileNoteGuestWorkspaceId',workspaceId);
   sessionStorage.setItem('reptileNoteGuestRole',role);
-  sessionStorage.setItem('reptileNoteGuestDisplayName',displayName);
+  sessionStorage.setItem('reptileNoteGuestDisplayName',displayName);sessionStorage.setItem('reptileNoteGuestParticipantId',data.participant?.id||data.participant?.participantId||'');
   pendingShareToken='';
   history.replaceState({},'',location.pathname);
   status.textContent=`参加しました。${workspaceName} に ${displayName} として参加しています。共有個体を読み込み中…`;
-  await loadSharedPetsFromCloud(false);
+  await loadWorkspaceMembers();await loadSharedPetsFromCloud(false);
   button.textContent='参加しました';
   button.disabled=true;
   const note=document.createElement('p');note.className='notice';note.textContent='参加登録が完了しました。共有ノートのデータは自動で読み込まれます。';
@@ -359,14 +360,37 @@ async function joinSharedWorkspace(){
   const close=document.createElement('button');close.className='btn full';close.textContent='閉じる';close.onclick=()=>closeGuestJoinDialog();$('guestJoinDialog').appendChild(close);
  }catch(error){status.textContent=`参加できませんでした：${error.message}`;button.disabled=false;}
 }
-function activeSharedToken(){return guestSessionToken()||sessionStorage.getItem('reptileNoteOwnerSessionToken')||localStorage.getItem(OWNER_TOKEN_KEY)||''}
-function isSharedViewer(){return (localStorage.getItem(GUEST_ROLE_KEY)||sessionStorage.getItem('reptileNoteGuestRole'))==='viewer'}
-async function guestApi(payload){const response=await fetch(GUEST_API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const data=await response.json().catch(()=>({}));if(!response.ok||data.status!=='ok')throw new Error(data.error||data.message||`HTTP ${response.status}`);return data}
+function activeSharedToken(){return ownerSessionToken()||guestSessionToken();}
+function isSharedViewer(){return guestSessionActive()&&(localStorage.getItem(GUEST_ROLE_KEY)||sessionStorage.getItem('reptileNoteGuestRole'))==='viewer'}
+async function guestApi(payload){
+ const send=async body=>{const response=await fetch(GUEST_API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await response.json().catch(()=>({}));return {response,data};};
+ let {response,data}=await send(payload);
+ if(response.status===401&&payload.action!=='refresh_session'&&typeof payload.token==='string'&&payload.token){
+  const refreshed=await send({action:'refresh_session',token:payload.token});
+  if(refreshed.response.ok&&refreshed.data.status==='ok')({response,data}=await send(payload));
+  else {const reason=refreshed.data.error||'セッションを更新できませんでした。';throw new Error(reason);}
+ }
+ if(!response.ok||data.status!=='ok')throw new Error(data.error||data.message||`HTTP ${response.status}`);
+ return data;
+}
+async function loadWorkspaceMembers(){
+ const token=activeSharedToken();
+ if(!token){workspaceMembers=[];return []}
+ try{const data=await guestApi({action:'list_workspace_members',token});workspaceMembers=Array.isArray(data.members)?data.members:[];window.currentWorkspaceParticipantId=data.currentParticipantId||currentParticipantId();window.ownerWorkspaceParticipantId=data.ownerParticipantId||'';return workspaceMembers;}
+ catch(error){console.warn('Workspace member list unavailable:',error);workspaceMembers=[];return []}
+}
+function currentParticipantId(){return window.currentWorkspaceParticipantId||sessionStorage.getItem('reptileNoteGuestParticipantId')||''}
+function ownerLabel(id){return workspaceMembers.find(m=>m.id===id)?.displayName||'未設定'}
+function ownerOptions(select,includeAll=true,selected=''){if(!select)return;const prev=selected||select.value;const opts=(includeAll?'<option value="">すべて</option>':'<option value="">飼い主を選択</option>')+workspaceMembers.map(m=>`<option value="${m.id}">${esc(m.displayName||'ユーザー')}</option>`).join('');select.innerHTML=opts;if(prev&&workspaceMembers.some(m=>m.id===prev))select.value=prev;else select.value='';}
+function petsForOwner(ownerId){return ownerId?db.pets.filter(p=>p.ownerId===ownerId):db.pets}
+function selectHomeOwner(id){homeOwnerId=id;renderHome()}
+function selectCalendarOwner(id){calendarOwnerId=id;calendarPetId='';renderCalendar()}
+function selectCalendarPet(id){calendarPetId=id;renderCalendar()}
 async function syncPetToCloud(pet,quiet=false){
  const token=activeSharedToken();if(!token)return {skipped:true};
  if(isSharedViewer()){if(!quiet)alert('閲覧のみの共有ノートでは保存できません。');return {skipped:true};}
  try{
-  const data=await guestApi({action:'save_pet',token,pet:{id:pet.id,name:pet.name,species:pet.species||'',sex:pet.sex||'',arrival:pet.arrival||'',birthday:pet.birthday||'',morph:pet.morph||'',notes:pet.notes||'',environment:pet.environment||{}}});
+  const data=await guestApi({action:'save_pet',token,pet:{id:pet.id,name:pet.name,species:pet.species||'',sex:pet.sex||'',ownerId:pet.ownerId||'',ownerName:pet.ownerName||'',arrival:pet.arrival||'',birthday:pet.birthday||'',morph:pet.morph||'',purchaseStore:pet.purchaseStore||'',notes:pet.notes||'',environment:pet.environment||{}}});
   // 旧版のローカル写真も初回同期時にStorageへ移行する。署名URLは再アップロードしない。
   if(typeof pet.photo==='string'&&pet.photo.startsWith('data:')&&!pet.photoStoragePath){
    const compressedPhoto=await compressProfilePhoto(pet.photo);
@@ -492,7 +516,7 @@ async function loadSharedPetsFromCloud(showMessage=false){
  try{
   const data=await guestApi({action:'list_pets',token});
   const rows=Array.isArray(data.pets)?data.pets:[];
-  const remote=rows.map(row=>{const d=row.data&&typeof row.data==='object'?row.data:{};return {id:row.id,name:row.name||'',species:row.species||'',sex:d.sex||'不明',arrival:d.arrival||'',birthday:d.birthday||'',morph:d.morph||'',notes:d.notes||'',photo:d.photo||'',photoStoragePath:d.photoStoragePath||'',environment:d.environment||{}}});
+  const remote=rows.map(row=>{const d=row.data&&typeof row.data==='object'?row.data:{};return {id:row.id,name:row.name||'',species:row.species||'',sex:d.sex||'不明',ownerId:d.ownerId||window.ownerWorkspaceParticipantId||'',ownerName:d.ownerName||ownerLabel(window.ownerWorkspaceParticipantId||''),arrival:d.arrival||'',birthday:d.birthday||'',morph:d.morph||'',purchaseStore:d.purchaseStore||'',notes:d.notes||'',photo:d.photo||'',photoStoragePath:d.photoStoragePath||'',environment:d.environment||{}}});
   // ゲストは共有データを表示。オーナーはローカルの写真などを保ちながらクラウド内容をID単位で反映。
   if(guestSessionActive())db.pets=remote;else{const localById=new Map(db.pets.map(p=>[p.id,p]));db.pets=remote.map(p=>({...localById.get(p.id),...p,photo:p.photoStoragePath?(p.photo||''):(localById.get(p.id)?.photo||p.photo||'')}));const remoteIds=new Set(remote.map(p=>p.id));db.pets.push(...Array.from(localById.values()).filter(p=>!remoteIds.has(p.id)));}
   await loadSharedRecordsFromCloud();await loadSharedEventsFromCloud();renderAll();
@@ -517,6 +541,8 @@ async function bootstrapCloudSync(){
  const guest=guestSessionActive();
  updateCloudSyncStatus('クラウドに接続しています…');
  try{
+  // 起動時にセッションを確認し、期限が近い場合や期限切れの場合は自動延長する。
+  await guestApi({action:'refresh_session',token});
   if(!guest){
    const ws=(()=>{try{return JSON.parse(localStorage.getItem(OWNER_WORKSPACE_KEY)||'{}').id||'owner'}catch{return 'owner'}})();
    const flag=CLOUD_BOOTSTRAP_PREFIX+ws;
@@ -530,6 +556,7 @@ async function bootstrapCloudSync(){
     localStorage.setItem(flag,'done');
    }
   }
+  await loadWorkspaceMembers();
   await loadSharedPetsFromCloud(false);
   localStorage.setItem(KEY,JSON.stringify(db));
   renderAll();
@@ -544,7 +571,7 @@ $('ownerForm').onsubmit=e=>{e.preventDefault();db.owner={...(db.owner||{}),nickn
 $('hospitalForm').onsubmit=e=>{e.preventDefault();db.hospital={name:$('hospitalName').value.trim(),phone:$('hospitalPhone').value.trim(),address:$('hospitalAddress').value.trim(),hours:$('hospitalHours').value.trim(),url:$('hospitalUrl').value.trim(),notes:$('hospitalNotes').value.trim()};save();closeDialog('hospitalEditDialog');openSettingDetail('hospital')};
 function petName(id){return db.pets.find(p=>p.id===id)?.name||'削除済み個体'}
 function petOptions(select,includeAll=false){const previous=select.value;select.innerHTML=(includeAll?'<option value="">すべての個体</option>':'<option value="" disabled>個体を選択してください</option>')+db.pets.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');if(previous&&db.pets.some(p=>p.id===previous))select.value=previous;else if(!includeAll&&db.pets.length)select.value=db.pets[0].id;else if(includeAll)select.value=''}
-function openPetForm(id=''){const p=db.pets.find(x=>x.id===id)||{};$('petForm').reset();$('petId').value=p.id||'';['Name','Species','Sex','Arrival','Birthday','Morph','Notes'].forEach(k=>{$('pet'+k).value=p[{Name:'name',Species:'species',Sex:'sex',Arrival:'arrival',Birthday:'birthday',Morph:'morph',Notes:'notes'}[k]]|| (k==='Sex'?'不明':'')});selectedPhoto=p.photo||null;$('petPhotoPreview').hidden=!selectedPhoto;if(selectedPhoto)$('petPhotoPreview').src=selectedPhoto;$('petDialog').showModal()}
+function openPetForm(id=''){const p=db.pets.find(x=>x.id===id)||{};$('petForm').reset();$('petId').value=p.id||'';['Name','Species','Sex','Arrival','Birthday','Morph','PurchaseStore','Notes'].forEach(k=>{$('pet'+k).value=p[{Name:'name',Species:'species',Sex:'sex',Arrival:'arrival',Birthday:'birthday',Morph:'morph',PurchaseStore:'purchaseStore',Notes:'notes'}[k]]|| (k==='Sex'?'不明':'')});ownerOptions($('petOwnerId'),false,p.ownerId||currentParticipantId()||window.ownerWorkspaceParticipantId||'');selectedPhoto=p.photo||null;$('petPhotoPreview').hidden=!selectedPhoto;if(selectedPhoto)$('petPhotoPreview').src=selectedPhoto;$('petDialog').showModal()}
 $('petPhoto').onchange=async e=>{selectedPhoto=await readPhoto(e.target.files[0]);$('petPhotoPreview').hidden=!selectedPhoto;if(selectedPhoto)$('petPhotoPreview').src=selectedPhoto};
 function readPhoto(file){return new Promise((res,rej)=>{if(!file)return res(null);const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)})}
 function compressProfilePhoto(dataUrl){
@@ -583,7 +610,7 @@ $('petPhotoForm').onsubmit=async e=>{
  }catch(error){alert('写真を保存できませんでした。\n'+error.message);}
  finally{button.disabled=false;button.textContent='写真を保存';}
 };
-$('petForm').onsubmit=async e=>{e.preventDefault();if(isSharedViewer()){alert('この共有ノートは閲覧のみです。個体を変更できません。');return}const id=$('petId').value||crypto.randomUUID();const old=db.pets.find(p=>p.id===id)||{};const p={id,name:$('petName').value.trim(),species:$('petSpecies').value,sex:$('petSex').value,arrival:$('petArrival').value,birthday:$('petBirthday').value,morph:$('petMorph').value,notes:$('petNotes').value,photo:selectedPhoto||old.photo||'',environment:old.environment||{}};const i=db.pets.findIndex(x=>x.id===id);if(i<0)db.pets.push(p);else db.pets[i]=p;closeDialog('petDialog');save();await syncPetToCloud(p)};
+$('petForm').onsubmit=async e=>{e.preventDefault();if(isSharedViewer()){alert('この共有ノートは閲覧のみです。個体を変更できません。');return}const id=$('petId').value||crypto.randomUUID();const old=db.pets.find(p=>p.id===id)||{};const ownerId=$('petOwnerId').value||'';const p={...old,id,name:$('petName').value.trim(),species:$('petSpecies').value,sex:$('petSex').value,ownerId,ownerName:ownerLabel(ownerId),arrival:$('petArrival').value,birthday:$('petBirthday').value,morph:$('petMorph').value,purchaseStore:$('petPurchaseStore').value.trim(),notes:$('petNotes').value,photo:selectedPhoto||old.photo||'',environment:old.environment||{}};const i=db.pets.findIndex(x=>x.id===id);if(i<0)db.pets.push(p);else db.pets[i]=p;closeDialog('petDialog');save();await syncPetToCloud(p)};
 function openEnvironmentForm(petId=''){if(!db.pets.length){alert('先に個体を登録してください');return}const p=db.pets.find(x=>x.id===petId)||db.pets[0];const e=p.environment||{};$('envPetId').value=p.id;$('envPetName').textContent=p.name+' の飼育環境';const fields={Cage:'cage',CageMaterial:'cageMaterial',Heater:'heater',Thermostat:'thermostat',TargetTemp:'targetTemp',TargetHumidity:'targetHumidity',Substrate:'substrate',Hide:'hide',Water:'water',Lighting:'lighting',Other:'other',Notes:'notes'};Object.entries(fields).forEach(([id,key])=>$('env'+id).value=e[key]||'');const legacy=String(e.cageSize||'').match(/[0-9.]+/g)||[];$('envCageWidth').value=e.cageWidth??legacy[0]??'';$('envCageDepth').value=e.cageDepth??legacy[1]??'';$('envCageHeight').value=e.cageHeight??legacy[2]??'';$('environmentDialog').showModal()}
 $('environmentForm').onsubmit=async e=>{e.preventDefault();if(isSharedViewer()){alert('この共有ノートは閲覧のみです。環境情報を変更できません。');return}const p=db.pets.find(x=>x.id===$('envPetId').value);if(!p)return;const fields={Cage:'cage',CageMaterial:'cageMaterial',Heater:'heater',Thermostat:'thermostat',TargetTemp:'targetTemp',TargetHumidity:'targetHumidity',Substrate:'substrate',Hide:'hide',Water:'water',Lighting:'lighting',Other:'other',Notes:'notes'};p.environment={};Object.entries(fields).forEach(([id,key])=>p.environment[key]=$('env'+id).value.trim());p.environment.cageWidth=$('envCageWidth').value;p.environment.cageDepth=$('envCageDepth').value;p.environment.cageHeight=$('envCageHeight').value;p.environment.cageSize=[p.environment.cageWidth,p.environment.cageDepth,p.environment.cageHeight].some(Boolean)?`${p.environment.cageWidth||'—'}×${p.environment.cageDepth||'—'}×${p.environment.cageHeight||'—'} cm`:'';closeDialog('environmentDialog');save();await syncPetToCloud(p)};
 function renderEnvironment(){const el=$('environmentList');if(!db.pets.length){el.innerHTML='<div class="empty">先に個体を登録してください。</div>';return}el.innerHTML=db.pets.map(p=>{const e=p.environment||{};const rows=[['ケージ',e.cage,(e.cageWidth||e.cageDepth||e.cageHeight)?`${e.cageWidth||'—'}×${e.cageDepth||'—'}×${e.cageHeight||'—'} cm`:e.cageSize],['素材・特徴',e.cageMaterial],['保温器具',e.heater],['サーモスタット',e.thermostat],['目標温度',e.targetTemp],['目標湿度',e.targetHumidity],['床材',e.substrate],['シェルター',e.hide],['水入れ',e.water],['照明・UVB',e.lighting],['その他の設備',e.other],['環境メモ',e.notes]];const filled=rows.filter(x=>x[1]||x[2]);return `<div class="card"><div class="row"><div><h2 style="margin:0">🏡 ${esc(p.name)}</h2><div class="small">${esc(p.species||'')}</div></div><button class="btn" onclick="openEnvironmentForm('${p.id}')">編集</button></div>${filled.length?filled.map(x=>`<div class="listitem"><div class="small">${x[0]}</div><div>${esc([x[1],x[2]].filter(Boolean).join(' · '))}</div></div>`).join(''):'<div class="empty">まだ環境情報が登録されていません。</div>'}</div>`}).join('')}
@@ -640,18 +667,23 @@ function anniversaryItems(year){
  const out=[];
  db.pets.forEach(p=>{
   if(p.birthday){const md=p.birthday.slice(5);out.push({date:`${year}-${md}`,icon:'🎂',title:`${p.name}の誕生日`,petId:p.id,kind:'anniversary'});}
-  if(p.arrival){const md=p.arrival.slice(5);out.push({date:`${year}-${md}`,icon:'🏠',title:`${p.name}のお迎え記念日`,petId:p.id,kind:'anniversary'});}
+  if(p.arrival){const md=p.arrival.slice(5);out.push({date:`${year}-${md}`,icon:'🏠',title:`${p.name}のお迎え日`,petId:p.id,kind:'anniversary'});}
  });
  return out;
 }
+function calendarVisiblePets(){const owned=petsForOwner(calendarOwnerId);return calendarPetId?owned.filter(p=>p.id===calendarPetId):owned}
 function calendarItemsForDay(ds){
  const recIcons={'給餌':'🍽️','脱皮':'🐍','排泄':'💩','測定':'⚖️','体重':'⚖️','長さ':'📏','お掃除':'🧹','その他':'📌','温湿度':'🌡️','温度':'🌡️','湿度':'💧','健康・通院':'🩺','メモ':'📌'};
- const recs=db.records.filter(r=>dateKey(r.date)===ds).map(r=>({icon:recIcons[r.type]||'•',title:r.type,detail:recordSummary(r),petId:r.petId,kind:'record'}));
- const evs=eventOccurrencesBetween(new Date(ds+'T00:00:00'),new Date(ds+'T23:59:59')).map(e=>({icon:'📌',title:e.title,detail:e.notes,petId:e.petId,kind:'event',eventId:e.id,occurrenceDate:e.occurrenceDate,recurring:!!e.repeat}));
- const anns=anniversaryItems(Number(ds.slice(0,4))).filter(a=>a.date===ds);
+ const allowedIds=new Set(calendarVisiblePets().map(p=>p.id));
+ const recs=db.records.filter(r=>dateKey(r.date)===ds&&allowedIds.has(r.petId)).map(r=>({icon:recIcons[r.type]||'•',title:r.type,detail:recordSummary(r),petId:r.petId,kind:'record'}));
+ const evs=eventOccurrencesBetween(new Date(ds+'T00:00:00'),new Date(ds+'T23:59:59')).filter(e=>!e.petId||allowedIds.has(e.petId)).map(e=>({icon:'📌',title:e.title,detail:e.notes,petId:e.petId,kind:'event',eventId:e.id,occurrenceDate:e.occurrenceDate,recurring:!!e.repeat}));
+ const anns=anniversaryItems(Number(ds.slice(0,4))).filter(a=>a.date===ds&&allowedIds.has(a.petId));
  return [...anns,...recs,...evs];
 }
 function renderCalendar(){
+ ownerOptions($('calendarOwnerFilter'),true,calendarOwnerId);
+ const visiblePets=petsForOwner(calendarOwnerId);if(calendarPetId&&!visiblePets.some(p=>p.id===calendarPetId))calendarPetId='';
+ $('calendarPetTabs').innerHTML=`<button class="pet-tab ${!calendarPetId?'active':''}" onclick="selectCalendarPet('')">すべて</button>`+visiblePets.map(p=>`<button class="pet-tab ${calendarPetId===p.id?'active':''}" onclick="selectCalendarPet('${p.id}')">${esc(p.name)}</button>`).join('');
  const y=monthCursor.getFullYear(),m=monthCursor.getMonth();
  $('monthTitle').textContent=`${y}年 ${m+1}月`;
  const first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate();
@@ -667,9 +699,10 @@ function renderCalendar(){
 
 }
 function showDayDetails(ds){
- const records=db.records.filter(r=>dateKey(r.date)===ds);
- const events=eventOccurrencesBetween(new Date(ds+'T00:00:00'),new Date(ds+'T23:59:59'));
- const anns=anniversaryItems(Number(ds.slice(0,4))).filter(a=>a.date===ds);
+ const allowedIds=new Set(calendarVisiblePets().map(p=>p.id));
+ const records=db.records.filter(r=>dateKey(r.date)===ds&&allowedIds.has(r.petId));
+ const events=eventOccurrencesBetween(new Date(ds+'T00:00:00'),new Date(ds+'T23:59:59')).filter(e=>!e.petId||allowedIds.has(e.petId));
+ const anns=anniversaryItems(Number(ds.slice(0,4))).filter(a=>a.date===ds&&allowedIds.has(a.petId));
  const recordBody=records.length?records.map(r=>`<div class="listitem"><div class="row"><b>${({給餌:'🍽️',脱皮:'🐍',排泄:'💩',体重:'⚖️',長さ:'📏',お掃除:'🧹',その他:'📌',温湿度:'🌡️','健康・通院':'🩺',メモ:'📝'}[r.type]||'📝')} ${esc(r.type)}</b><div class="row"><button class="btn" onclick="editRecordFromDay('${r.id}',this.closest('dialog'))">編集</button><button class="btn ghost danger" onclick="deleteRecordFromDay('${r.id}',this.closest('dialog'))">削除</button></div></div><div class="small">${esc(petName(r.petId))}${recordSummary(r)?' · '+esc(recordSummary(r)):''}</div></div>`).join(''):'<div class="empty">この日の飼育記録はありません</div>';
  const eventBody=[...events.map(e=>`<div class="listitem"><div class="row"><b>📌 ${esc(e.title)} ${e.repeat?'（繰り返し）':''}</b><div class="row"><button class="btn" onclick="editEventFromDay('${e.id}',this.closest('dialog'))">編集</button><button class="btn ghost danger" onclick="deleteEventFromDay('${e.id}',this.closest('dialog'))">削除</button></div></div><div class="small">${esc(e.petId?petName(e.petId):'共通')}${e.notes?' · '+esc(e.notes):''}</div></div>`),...anns.map(a=>`<div class="listitem"><b>${a.icon} ${esc(a.title)}</b></div>`)].join('')||'<div class="empty">この日の予定・記念日はありません</div>';
  const dlg=document.createElement('dialog');dlg.innerHTML=`<button class="close" onclick="this.closest('dialog').close()">×</button><h2>${esc(ds)} の記録・予定</h2><h3>📝 飼育記録</h3>${recordBody}<button class="btn primary full" style="margin-top:8px" onclick="addRecordForDate('${ds}',this.closest('dialog'))">＋ この日に飼育記録を追加</button><h3 style="margin-top:18px">📅 予定・記念日</h3>${eventBody}<button class="btn full" style="margin-top:8px" onclick="addEventForDate('${ds}',this.closest('dialog'))">＋ この日に予定を追加</button><button class="btn full" style="margin-top:8px" onclick="this.closest('dialog').close()">閉じる</button>`;
@@ -732,11 +765,13 @@ function openTileSettings(){if(!db.homeTileVisibility)db.homeTileVisibility={};$
 function setHomeTile(key,visible){if(!db.homeTileVisibility)db.homeTileVisibility={};db.homeTileVisibility[key]=visible;localStorage.setItem(KEY,JSON.stringify(db));renderHome()}
 function selectHomePet(id){db.homeSelectedPetId=id;localStorage.setItem(KEY,JSON.stringify(db));renderHome()}
 function renderHome(){
- const el=$('homePets'),tabs=$('homePetTabs');
- if(!db.pets.length){tabs.innerHTML='';el.innerHTML='<div class="empty">まだ個体がいません。「個体追加」から登録してください。</div>';return}
- if(!db.pets.some(p=>p.id===db.homeSelectedPetId))db.homeSelectedPetId=db.pets[0].id;
- tabs.innerHTML=db.pets.map(p=>`<button class="pet-tab ${p.id===db.homeSelectedPetId?'active':''}" role="tab" aria-selected="${p.id===db.homeSelectedPetId}" onclick="selectHomePet('${p.id}')">${esc(p.name)}</button>`).join('');
- const p=db.pets.find(x=>x.id===db.homeSelectedPetId);
+ const el=$('homePets'),tabs=$('homePetTabs'),ownerFilter=$('homeOwnerFilter');
+ ownerOptions(ownerFilter,true,homeOwnerId);
+ const visiblePets=petsForOwner(homeOwnerId);
+ if(!visiblePets.length){tabs.innerHTML='';el.innerHTML='<div class="empty">この飼い主の個体はまだ登録されていません。</div>';return}
+ if(!visiblePets.some(p=>p.id===db.homeSelectedPetId))db.homeSelectedPetId=visiblePets[0].id;
+ tabs.innerHTML=visiblePets.map(p=>`<button class="pet-tab ${p.id===db.homeSelectedPetId?'active':''}" role="tab" aria-selected="${p.id===db.homeSelectedPetId}" onclick="selectHomePet('${p.id}')">${esc(p.name)}</button>`).join('');
+ const p=visiblePets.find(x=>x.id===db.homeSelectedPetId);
  el.innerHTML=p?(()=>{
   const localDayKey=value=>{const d=new Date(value);return Number.isNaN(d.getTime())?'':`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
   const todayKey=localDayKey(new Date());
