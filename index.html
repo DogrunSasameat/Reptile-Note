@@ -872,7 +872,7 @@ function importData(){const f=$('importFile').files[0];if(!f){alert('バック�
 function clearData(){if(confirm('すべての個体・記録・予定を削除します。よろしいですか？')){db={pets:[],records:[],events:[],owner:{},hospital:{}};save();closeDialog('settingsDialog')}}
 async function enableNotifications(){if(!('Notification'in window)){alert('このブラウザは通知に対応していません');return}const p=await Notification.requestPermission();if(p==='granted'){alert('通知を許可しました。アプリを開いた際に今日・明日の誕生日とお迎え記念日をお知らせします。');checkAnniversaryNotifications()}else alert('通知は許可されませんでした')}
 load();renderAll();checkAnniversaryNotifications();checkShareInvite();if(guestSessionToken()||localStorage.getItem(OWNER_TOKEN_KEY)||sessionStorage.getItem('reptileNoteOwnerSessionToken'))bootstrapCloudSync().then(()=>renderAll());else maybeShowFirstSetup();
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js?v=46',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{});
 
 function enhanceNumberSteppers(root=document){
  const inputs=[];
