@@ -1,16 +1,7 @@
-# REPTILE NOTE v0.4.46 - mobile update fix
+REPTILE NOTE v0.4.47 — Pixel UI theme
 
-This package is based on v0.4.45 and includes a Service Worker update fix.
+今回の更新はデザインのみです。ホーム・個体・予定・記録・環境の5画面を、濃紺＋ライムグリーンのレトロゲーム／ドットUI風に統一しました。
 
-Changes:
-- Bumped the Service Worker cache name to reptile-note-v46.
-- Activates the new Service Worker immediately and claims open clients.
-- Uses network-first fetching for index.html and the web manifest, with an offline cache fallback.
-- Registers sw.js with updateViaCache:none and requests an update on app startup.
+機能、入力項目、保存形式、クラウド同期、API、データ構造は変更していません。既存の写真・記録・予定・個体データも変更しません。
 
-Deployment:
-1. Replace the GitHub Pages files with the contents of this ZIP.
-2. Keep the same site path and existing Supabase configuration/secrets.
-3. On mobile, close all REPTILE NOTE tabs and reopen the app. If installed to the home screen, close it fully and launch it again.
-
-No Supabase API changes are included in this package. No user data is deleted or migrated.
+GitHub Pagesの公開ファイルをこのZIPの内容で上書きしてください。Supabase APIの更新は不要です。
