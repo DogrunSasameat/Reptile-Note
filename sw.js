@@ -1,4 +1,4 @@
-const CACHE = 'reptile-note-v48';
+const CACHE = 'reptile-note-v054';
 const SHELL = ['./', './index.html', './manifest.webmanifest'];
 
 // Activate the new worker immediately and take control of open app tabs.
