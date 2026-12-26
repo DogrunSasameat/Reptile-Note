@@ -17,3 +17,7 @@ GitHub Pagesの公開ファイルをこのフォルダの内容で上書きし�
 - 個体名に応じて `kukulkan.png` / `kohaku.png` / `shiu.png` / `porta.png` / `zoroaster.png` / `demeter.png` を表示。
 - ホームの個体一覧カードと個体詳細ヘッダーで同じ画像を使用。
 - 未登録の個体名は従来どおり個体ID名のPNGを探し、見つからない場合はプロフィール写真へフォールバック。
+
+
+### 画像フォルダの場所について
+この版は `asset/pet-icons/`（assetは単数形）から個体アイコンを読み込みます。既存のフォルダ構成に合わせています。GitHubへ反映する際は、このZIP内の `index.html` と `asset/` フォルダをセットで置き換えてください。
