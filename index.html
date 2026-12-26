@@ -226,6 +226,10 @@ button,select,.date-open-btn{min-height:42px}
  .calendar-legend{gap:8px 5px}
 }
 
+
+/* Home roster: one-tap selection with the selected pet dashboard directly below */
+.home-roster-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:12px 4px 4px}.home-roster-heading h2{margin:0;font-size:15px}.home-roster{display:flex;gap:10px;overflow-x:auto;padding:8px 2px 12px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin}.home-roster-card{position:relative;display:flex;align-items:center;gap:10px;flex:0 0 min(78vw,260px);min-width:0;min-height:82px;padding:10px;text-align:left;color:var(--text);background:linear-gradient(145deg,#1b2944,#111b30);border:2px solid #53658e;border-radius:12px;box-shadow:0 3px 0 #080e1c;scroll-snap-align:start;touch-action:pan-x;cursor:pointer}.home-roster-card.active{border-color:var(--lime);box-shadow:0 0 0 2px #b8f36b28,0 3px 0 #547b2b;background:linear-gradient(145deg,#26394c,#17243a)}.home-roster-avatar{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;overflow:hidden;border:2px solid #7888b3;border-radius:8px;background:#253552;font-size:28px}.home-roster-avatar img{width:100%;height:100%;object-fit:cover;image-rendering:auto}.home-roster-info{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px}.home-roster-info b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.home-roster-info small{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.home-roster-marker{color:var(--lime);font-weight:900;font-size:15px}.home-pet-panel{scroll-margin-top:12px}
+@media(max-width:420px){.home-roster-card{flex-basis:78vw;min-height:76px}.home-roster-avatar{width:48px;height:48px;flex-basis:48px}.home-roster-heading .small{font-size:10px}}
 </style>
 </head>
 <body>
@@ -233,7 +237,7 @@ button,select,.date-open-btn{min-height:42px}
 <main class="wrap">
 <section id="home" class="screen active">
  <div class="row"><div><h1>ホーム</h1><div class="small">今日の飼育ステータス</div></div><div class="home-head-actions"><button class="btn" onclick="openTileSettings()">項目を編集</button><button class="btn primary" onclick="openPetForm()">＋ 個体追加</button></div></div>
- <label class="field" for="homeBaseFilter">拠点</label><select id="homeBaseFilter" onchange="selectHomeBase(this.value)"></select><div id="homePetTabs" class="pet-tabs" role="tablist" aria-label="表示する個体"></div><div id="homePets" aria-live="polite"></div>
+ <label class="field" for="homeBaseFilter">拠点</label><select id="homeBaseFilter" onchange="selectHomeBase(this.value)"></select><div class="home-roster-heading"><h2>個体を選択</h2><span class="small">タップするとすぐに切り替わります</span></div><div id="homePetRoster" class="home-roster" role="list" aria-label="ホームに表示する個体"></div><div id="homePets" aria-live="polite"></div>
  <div class="card"><div class="row"><h2>📅 今日・これからの予定</h2><button class="btn ghost" onclick="show('calendar')">一覧 →</button></div><div id="upcoming"></div></div>
 </section>
 <section id="pets" class="screen"><div class="row"><h1>個体一覧</h1><button id="addPetButton" class="btn primary" onclick="openPetForm()">＋ 追加</button></div><div id="petList"></div></section>
@@ -835,12 +839,12 @@ function openTileSettings(){if(!db.homeTileVisibility)db.homeTileVisibility={};$
 function setHomeTile(key,visible){if(!db.homeTileVisibility)db.homeTileVisibility={};db.homeTileVisibility[key]=visible;localStorage.setItem(KEY,JSON.stringify(db));renderHome()}
 function selectHomePet(id){db.homeSelectedPetId=id;localStorage.setItem(KEY,JSON.stringify(db));renderHome()}
 function renderHome(){
- const el=$('homePets'),tabs=$('homePetTabs'),baseFilter=$('homeBaseFilter');
+ const el=$('homePets'),tabs=$('homePetRoster'),baseFilter=$('homeBaseFilter');
  baseOptions(baseFilter,homeBase);
  const visiblePets=petsForBase(homeBase);
  if(!visiblePets.length){tabs.innerHTML='';el.innerHTML='<div class="empty">この拠点の個体はまだ登録されていません。</div>';return}
  if(!visiblePets.some(p=>p.id===db.homeSelectedPetId))db.homeSelectedPetId=visiblePets[0].id;
- tabs.innerHTML=visiblePets.map(p=>`<button class="pet-tab ${p.id===db.homeSelectedPetId?'active':''}" role="tab" aria-selected="${p.id===db.homeSelectedPetId}" onclick="selectHomePet('${p.id}')">${esc(p.name)}</button>`).join('');
+ tabs.innerHTML=visiblePets.map(p=>`<button type="button" class="home-roster-card ${p.id===db.homeSelectedPetId?'active':''}" role="listitem" aria-pressed="${p.id===db.homeSelectedPetId}" onclick="selectHomePet('${p.id}')"><span class="home-roster-avatar">${p.photo?`<img src="${p.photo}" alt="" loading="lazy" decoding="async">`:'🐍'}</span><span class="home-roster-info"><b>${esc(p.name)}</b><small>${esc(p.species||'種類未登録')}</small><small>${esc(p.base||'東神奈川')}</small></span><span class="home-roster-marker">${p.id===db.homeSelectedPetId?'▶':''}</span></button>`).join('');
  const p=visiblePets.find(x=>x.id===db.homeSelectedPetId);
  el.innerHTML=p?(()=>{
   const localDayKey=value=>{const d=new Date(value);return Number.isNaN(d.getTime())?'':`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
@@ -895,7 +899,7 @@ function renderHome(){
    return `前回比 ${sign}${Math.abs(diff).toLocaleString('ja-JP',{maximumFractionDigits:1})} ${unit}`;
   };
   const stat=(key,label,value,sub,icon,recordType)=>db.homeTileVisibility?.[key]===false?'':`<button type="button" class="stat stat-tap" data-tile="${key}" ${recordType&&!isSharedViewer()?`onclick="openHomeTile('${recordType}','${p.id}')"`:''}><label>${icon} ${label}</label><strong>${value||'--'}</strong>${sub?`<small>${sub}</small>`:''}</button>`;
-  return `<div class="card hero home-pet-panel"><button type="button" class="hero-top profile-photo-button" onclick="openPetPhotoEditor('${p.id}')" aria-label="${esc(p.name)}のプロフィール写真を編集">${p.photo?`<img src="${p.photo}" alt="${esc(p.name)}のプロフィール写真">`:'🐍'}<span class="photo-edit-hint">写真を編集</span></button><div class="hero-body"><div class="row"><div><h2 style="margin:0">${esc(p.name)}</h2><div class="small">${esc(p.species||'種類未登録')} · ${esc(p.sex||'性別不明')}</div></div></div><div class="grid" style="margin-top:12px">
+  return `<div class="card hero home-pet-panel"><button type="button" class="hero-top profile-photo-button" onclick="openPetPhotoEditor('${p.id}')" aria-label="${esc(p.name)}のプロフィール写真を編集">${p.photo?`<img src="${p.photo}" alt="${esc(p.name)}のプロフィール写真" loading="lazy" decoding="async">`:'🐍'}<span class="photo-edit-hint">写真を編集</span></button><div class="hero-body"><div class="row"><div><h2 style="margin:0">${esc(p.name)}</h2><div class="small">${esc(p.species||'種類未登録')} · ${esc(p.sex||'性別不明')}</div></div></div><div class="grid" style="margin-top:12px">
   ${stat('age','年齢',ageText(p.birthday),'','🎂')}
   ${stat('arrival','お迎えから',daysTogether(p.arrival),'','🏠')}
   ${stat('measurement','測定',[wf?esc(wf)+' g':'',lf?esc(lf)+' cm':''].filter(Boolean).join(' / ')||'--',measurementSub(),'⚖️','測定')}
