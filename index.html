@@ -911,7 +911,18 @@ function openTileSettings(){if(!db.homeTileVisibility)db.homeTileVisibility={};$
 function setHomeTile(key,visible){if(!db.homeTileVisibility)db.homeTileVisibility={};db.homeTileVisibility[key]=visible;localStorage.setItem(KEY,JSON.stringify(db));renderHome()}
 function selectHomePet(id){db.homeSelectedPetId=id;localStorage.setItem(KEY,JSON.stringify(db));renderHome()}
 function petPixelIconMarkup(p, className=''){
- const iconSrc=`./assets/pet-icons/${encodeURIComponent(String(p.id))}.png`;
+ // Approved pixel-art filenames are based on each pet's display name.
+ // Keep the internal-ID filename as a fallback for future/custom pets.
+ const petIconFiles={
+  'ククルカン':'kukulkan.png',
+  'こはく':'kohaku.png',
+  'シウ':'shiu.png',
+  'ぽるた':'porta.png',
+  'ゾロアスタ':'zoroaster.png',
+  'デメテル':'demeter.png'
+ };
+ const iconFile=petIconFiles[String(p.name||'')]||`${encodeURIComponent(String(p.id))}.png`;
+ const iconSrc=`./assets/pet-icons/${iconFile}`;
  const fallback=p.photo?`<img class="pet-icon-fallback" src="${esc(p.photo)}" alt="" loading="lazy" decoding="async" hidden>`:`<span class="pet-icon-fallback" hidden aria-hidden="true">🐍</span>`;
  return `<img class="${className}" src="${iconSrc}" alt="${esc(p.name)}のドット絵" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false">${fallback}`;
 }
