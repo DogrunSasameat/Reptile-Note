@@ -337,7 +337,7 @@ function openSettingDetail(kind){
  if(kind==='notifications')html=`<div class="card"><p>誕生日やお迎え記念日などのお知らせを管理します。</p><button class="btn primary full" onclick="enableNotifications()">通知の許可を確認する</button><p class="small">通知は対応ブラウザでアプリを開いた際に予定を確認する方式です。アプリを閉じている間の通知は今後対応予定です。</p><p>現在の許可状態：<b>${('Notification' in window)?Notification.permission:'このブラウザは非対応'}</b></p></div>`;
  if(kind==='data')html=`<div class="notice">データはこのブラウザに保存され、共有ノートではクラウドにも自動同期されます。端末故障やブラウザのデータ消去に備えて、定期的にバックアップしてください。</div><button class="btn full" onclick="exportData()">⬇ データをバックアップ</button><label class="field" style="margin-top:14px">バックアップから復元</label><input type="file" id="importFile" accept="application/json"><button class="btn full" onclick="importData()">⬆ バックアップを復元</button><button class="btn danger full" style="margin-top:12px" onclick="clearData()">すべてのデータを削除</button>`;
  if(kind==='display')html=`<div class="card"><p>ライトモード（白）・ダークモードの切り替えは今後対応予定です。</p></div>`;
- if(kind==='participants')html=`<div class="notice">このノートは自動的にクラウド同期されます。セッショントークンはこのブラウザに保存され、通常の操作で入力する必要はありません。端末を共有する場合はログアウト・共有解除を行ってください。</div><div class="card" style="margin-top:10px"><div class="row"><strong>クラウド同期</strong><span class="tag" id="cloudSyncBadge">自動同期</span></div><div id="cloudSyncStatus" class="small" style="margin-top:7px">このノートのデータは自動で同期されます。</div></div><button class="btn primary full" style="margin-top:10px" onclick="loadParticipants()">参加者一覧を更新</button><div id="participantStatus" class="small" style="margin-top:10px"></div><div class="card" style="margin-top:14px"><h3 style="margin:0 0 10px">🔗 共有リンクを発行</h3><label class="field">参加者の権限</label><select id="sharePermission"><option value="viewer">閲覧のみ</option><option value="editor">編集可能</option></select><label class="field">有効期限</label><select id="shareExpiry"><option value="7">7日間</option><option value="30" selected>30日間</option><option value="90">90日間</option><option value="365">1年間</option><option value="never">無期限</option></select><label class="field">利用回数上限</label><select id="shareMaxUses"><option value="1">1回</option><option value="5">5回</option><option value="10" selected>10回</option><option value="50">50回</option><option value="100">100回</option><option value="never">無制限</option></select><button class="btn primary full" onclick="createShareLink()">共有リンクを発行する</button><div id="shareLinkStatus" class="small" style="margin-top:9px"></div><div id="shareLinkResult"></div></div><div id="participantList"></div><button class="btn ghost full" style="margin-top:12px" onclick="clearParticipantToken()">この端末の共有セッションを解除</button>`;
+ if(kind==='participants')html=`<div class="notice">このノートは自動的にクラウド同期されます。セッショントークンはこのブラウザに保存され、通常の操作で入力する必要はありません。端末を共有する場合はログアウト・共有解除を行ってください。</div><div class="card" style="margin-top:10px"><div class="row"><strong>クラウド同期</strong><span class="tag" id="cloudSyncBadge">自動同期</span></div><div id="cloudSyncStatus" class="small" style="margin-top:7px">このノートのデータは自動で同期されます。</div></div><button class="btn primary full" style="margin-top:10px" onclick="loadParticipants()">参加者一覧を更新</button><div id="participantStatus" class="small" style="margin-top:10px"></div><div class="card" style="margin-top:14px"><h3 style="margin:0 0 10px">🔗 共有リンクを発行</h3><div class="notice">招待されたユーザーには編集・追加・削除の権限が付与されます。</div><label class="field">有効期限</label><select id="shareExpiry"><option value="7">7日間</option><option value="30" selected>30日間</option><option value="90">90日間</option><option value="365">1年間</option><option value="never">無期限</option></select><label class="field">利用回数上限</label><select id="shareMaxUses"><option value="1">1回</option><option value="5">5回</option><option value="10" selected>10回</option><option value="50">50回</option><option value="100">100回</option><option value="never">無制限</option></select><button class="btn primary full" onclick="createShareLink()">共有リンクを発行する</button><div id="shareLinkStatus" class="small" style="margin-top:9px"></div><div id="shareLinkResult"></div></div><div id="participantList"></div><button class="btn ghost full" style="margin-top:12px" onclick="clearParticipantToken()">この端末の共有セッションを解除</button>`;
  $('settingDetailBody').innerHTML=html;closeDialog('settingsDialog');$('settingDetailDialog').showModal();if(kind==='participants'){loadParticipants().catch(()=>{});updateCloudSyncStatus('同期状態を確認中…')}
 }
 async function loadParticipants(){
@@ -353,7 +353,7 @@ async function loadParticipants(){
   if(!response.ok||result.status!=='ok')throw new Error(result.error||`HTTP ${response.status}`);
   const participants=Array.isArray(result.participants)?result.participants:[];
   status.textContent=`${result.workspace?.name||'共有ノート'} · ${result.count??participants.length}人`;
-  list.innerHTML=participants.length?participants.map(p=>`<div class="card" style="margin-top:9px"><div class="row"><strong>${esc(p.displayName||'ゲスト')}</strong><span class="tag">${p.isOwner?'オーナー':p.role==='editor'?'編集可能':p.role==='viewer'?'閲覧のみ':'セッションなし'}</span></div><div class="small" style="margin-top:7px">参加：${p.joinedAt?new Date(p.joinedAt).toLocaleString('ja-JP'):'不明'}</div><div class="small">最終アクセス：${p.lastSeenAt?new Date(p.lastSeenAt).toLocaleString('ja-JP'):'未記録'}</div></div>`).join(''):'<div class="empty">参加者はいません。</div>';
+  list.innerHTML=participants.length?participants.map(p=>`<div class="card" style="margin-top:9px"><div class="row"><strong>${esc(p.displayName||'ゲスト')}</strong><span class="tag">${p.isOwner?'オーナー':p.displayName?'編集可能':'セッションなし'}</span></div><div class="small" style="margin-top:7px">参加：${p.joinedAt?new Date(p.joinedAt).toLocaleString('ja-JP'):'不明'}</div><div class="small">最終アクセス：${p.lastSeenAt?new Date(p.lastSeenAt).toLocaleString('ja-JP'):'未記録'}</div></div>`).join(''):'<div class="empty">参加者はいません。</div>';
  }catch(error){status.textContent=`取得できませんでした：${error.message}`;list.innerHTML='';}
 }
 async function createShareLink(){
@@ -361,7 +361,7 @@ async function createShareLink(){
  const status=$('shareLinkStatus'),resultBox=$('shareLinkResult');
  if(!token){status.textContent='この端末に有効なノートセッションがありません。';return}
  sessionStorage.setItem('reptileNoteOwnerSessionToken',token);
- const permission=$('sharePermission').value;
+ const permission='editor';
  const expiryValue=$('shareExpiry').value;
  const maxValue=$('shareMaxUses').value;
  const expiresInDays=expiryValue==='never'?null:Number(expiryValue);
@@ -375,7 +375,7 @@ async function createShareLink(){
   if(!shareToken)throw new Error('発行結果に共有トークンがありません。');
   const shareUrl=new URL(location.href);shareUrl.search='';shareUrl.hash='';shareUrl.searchParams.set('share',shareToken);
   status.textContent='共有リンクを発行しました。このリンクは必要な相手にだけ送ってください。';
-  resultBox.innerHTML=`<label class="field">共有URL（発行時のみ表示）</label><textarea id="issuedShareUrl" readonly rows="3"></textarea><button class="btn full" onclick="copyIssuedShareUrl()">URLをコピー</button><div class="small" style="margin-top:7px">権限：${permission==='editor'?'編集可能':'閲覧のみ'} · 有効期限：${expiresInDays===null?'無期限':expiresInDays+'日'} · 利用上限：${maxUses===null?'無制限':maxUses+'回'}</div>`;
+  resultBox.innerHTML=`<label class="field">共有URL（発行時のみ表示）</label><textarea id="issuedShareUrl" readonly rows="3"></textarea><button class="btn full" onclick="copyIssuedShareUrl()">URLをコピー</button><div class="small" style="margin-top:7px">権限：編集・追加・削除可能 · 有効期限：${expiresInDays===null?'無期限':expiresInDays+'日'} · 利用上限：${maxUses===null?'無制限':maxUses+'回'}</div>`;
   $('issuedShareUrl').value=shareUrl.toString();
  }catch(error){status.textContent=`発行できませんでした：${error.message}`;}
 }
@@ -411,7 +411,7 @@ async function joinSharedWorkspace(){
   const guestToken=data.session?.token||data.sessionToken||data.token;
   if(!guestToken)throw new Error('参加セッショントークンが返されませんでした。');
   const workspaceId=data.workspace?.id||data.workspaceId||data.workspace_id||'';
-  const role=data.session?.role||data.role||'viewer';
+  const role='editor';
   const displayName=data.participant?.displayName||data.participant?.display_name||data.displayName||name;
   const workspaceName=data.workspace?.name||data.workspaceName||'共有ノート';
   localStorage.setItem(GUEST_TOKEN_KEY,guestToken);
@@ -434,7 +434,8 @@ async function joinSharedWorkspace(){
  }catch(error){status.textContent=`参加できませんでした：${error.message}`;button.disabled=false;}
 }
 function activeSharedToken(){return ownerSessionToken()||guestSessionToken();}
-function isSharedViewer(){return guestSessionActive()&&(localStorage.getItem(GUEST_ROLE_KEY)||sessionStorage.getItem('reptileNoteGuestRole'))==='viewer'}
+function isSharedViewer(){return false; // 招待参加者は全員編集可能。API側でもeditor権限を適用すること。
+}
 async function guestApi(payload){
  const send=async body=>{const response=await fetch(GUEST_API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await response.json().catch(()=>({}));return {response,data};};
  let {response,data}=await send(payload);
