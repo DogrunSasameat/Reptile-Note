@@ -230,6 +230,46 @@ button,select,.date-open-btn{min-height:42px}
 /* Home roster: one-tap selection with the selected pet dashboard directly below */
 .home-roster-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:12px 4px 4px}.home-roster-heading h2{margin:0;font-size:15px}.home-roster{display:flex;gap:10px;overflow-x:auto;padding:8px 2px 12px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin}.home-roster-card{position:relative;display:flex;align-items:center;gap:10px;flex:0 0 min(78vw,260px);min-width:0;min-height:82px;padding:10px;text-align:left;color:var(--text);background:linear-gradient(145deg,#1b2944,#111b30);border:2px solid #53658e;border-radius:12px;box-shadow:0 3px 0 #080e1c;scroll-snap-align:start;touch-action:pan-x;cursor:pointer}.home-roster-card.active{border-color:var(--lime);box-shadow:0 0 0 2px #b8f36b28,0 3px 0 #547b2b;background:linear-gradient(145deg,#26394c,#17243a)}.home-roster-avatar{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;overflow:hidden;border:2px solid #7888b3;border-radius:8px;background:#253552;font-size:28px}.home-roster-avatar img{width:100%;height:100%;object-fit:cover;image-rendering:auto}.home-roster-info{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px}.home-roster-info b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.home-roster-info small{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.home-roster-marker{color:var(--lime);font-weight:900;font-size:15px}.home-pet-panel{scroll-margin-top:12px}
 @media(max-width:420px){.home-roster-card{flex-basis:78vw;min-height:76px}.home-roster-avatar{width:48px;height:48px;flex-basis:48px}.home-roster-heading .small{font-size:10px}}
+
+/* Individual roster: wide RPG-style cards inspired by the supplied reference */
+.pets-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;margin:4px 0 14px}
+.pets-title h1{margin:0}.pets-title .small{display:block;margin-top:3px}
+.pets-base-filter{display:flex;align-items:center;gap:5px;white-space:nowrap;color:var(--muted);font-size:13px}
+.pets-base-filter select{width:auto;min-width:118px;max-width:160px;margin:0}
+.pets-add{white-space:nowrap;padding-inline:15px}
+.pet-card-list{display:flex;flex-direction:column;gap:12px}
+.petroster-card{display:grid;grid-template-columns:112px minmax(0,1fr) auto;align-items:center;gap:14px;min-height:126px;margin:0;padding:12px 14px;border:2px solid #7182ad;border-radius:13px;background:linear-gradient(110deg,#1d2a43 0%,#17233a 72%,#202d49 100%);box-shadow:0 4px 0 #080e1c;overflow:hidden}
+.petroster-card::before{content:"";position:absolute;left:0;top:0;width:58px;height:58px;background:linear-gradient(135deg,#8292b5 0 49%,transparent 50%);opacity:.45;pointer-events:none}
+.petroster-card::after{content:"";position:absolute;right:0;bottom:0;width:74px;height:74px;background:repeating-linear-gradient(135deg,transparent 0 7px,#7183ad22 7px 14px);clip-path:polygon(100% 0,100% 100%,0 100%);pointer-events:none}
+.petroster-photo{position:relative;z-index:1;width:104px;height:98px;display:grid;place-items:center;overflow:hidden;padding:0;border:0;border-radius:8px;background:transparent;color:#fff;font-size:48px;cursor:pointer}
+.petroster-photo img{width:100%;height:100%;object-fit:contain;image-rendering:auto}
+.petroster-main{position:relative;z-index:1;display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:5px;padding:0;border:0;background:transparent;color:var(--text);text-align:left;cursor:pointer}
+.petroster-name{font-size:23px;line-height:1.15;font-weight:850;letter-spacing:.03em;overflow-wrap:anywhere}
+.petroster-species{font-size:14px;color:#d4dced;line-height:1.35;overflow-wrap:anywhere}
+.petroster-details{font-size:12px;color:#aebbd7;line-height:1.5;overflow-wrap:anywhere}
+.petroster-measure{color:#d8f6a2;font-variant-numeric:tabular-nums}
+.petroster-side{position:relative;z-index:1;display:flex;min-width:105px;align-items:flex-end;flex-direction:column;gap:10px}
+.petroster-sex{font-size:31px;font-weight:800;line-height:1;color:#b7c5e7}
+.petroster-sex.female{color:#ff8da4}.petroster-sex.male{color:#79d7ff}
+.petroster-base{display:inline-flex;align-items:center;gap:7px;max-width:145px;padding:7px 11px;border:2px solid #9186d9;border-radius:999px;background:#34315d;color:#f1edff;font-size:13px;font-weight:750;white-space:nowrap}
+.petroster-base span{font-size:10px;color:#c6aaff}
+.petroster-edit-hint{font-size:10px;color:#9aa9ca;white-space:nowrap}
+.petroster-main:focus-visible,.petroster-photo:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:5px}
+@media(max-width:560px){
+ .pets-toolbar{grid-template-columns:1fr auto;row-gap:9px}
+ .pets-title{grid-column:1;grid-row:1}
+ .pets-base-filter{grid-column:1;grid-row:2}
+ .pets-add{grid-column:2;grid-row:1 / span 2;align-self:center}
+ .petroster-card{grid-template-columns:76px minmax(0,1fr) auto;gap:9px;min-height:108px;padding:10px}
+ .petroster-photo{width:72px;height:76px;font-size:36px}
+ .petroster-name{font-size:19px}
+ .petroster-species{font-size:12px}
+ .petroster-details{font-size:10px}
+ .petroster-side{min-width:74px;gap:8px}
+ .petroster-sex{font-size:25px}
+ .petroster-base{max-width:90px;padding:5px 7px;font-size:10px;gap:4px}
+ .petroster-edit-hint{font-size:9px}
+}
 </style>
 </head>
 <body>
@@ -240,7 +280,14 @@ button,select,.date-open-btn{min-height:42px}
  <label class="field" for="homeBaseFilter">拠点</label><select id="homeBaseFilter" onchange="selectHomeBase(this.value)"></select><div class="home-roster-heading"><h2>個体を選択</h2><span class="small">タップするとすぐに切り替わります</span></div><div id="homePetRoster" class="home-roster" role="list" aria-label="ホームに表示する個体"></div><div id="homePets" aria-live="polite"></div>
  <div class="card"><div class="row"><h2>📅 今日・これからの予定</h2><button class="btn ghost" onclick="show('calendar')">一覧 →</button></div><div id="upcoming"></div></div>
 </section>
-<section id="pets" class="screen"><div class="row"><h1>個体一覧</h1><button id="addPetButton" class="btn primary" onclick="openPetForm()">＋ 追加</button></div><div id="petList"></div></section>
+<section id="pets" class="screen">
+ <div class="pets-toolbar">
+  <div class="pets-title"><h1>個体一覧</h1><span class="small">登録している爬虫類</span></div>
+  <label class="pets-base-filter"><span>拠点：</span><select id="petBaseFilter" aria-label="個体一覧の拠点で絞り込む" onchange="renderPets()"></select></label>
+  <button id="addPetButton" class="btn primary pets-add" onclick="openPetForm()">＋ 追加</button>
+ </div>
+ <div id="petList" class="pet-card-list"></div>
+</section>
 <section id="environment" class="screen"><div class="row"><div><h1>飼育環境</h1><div class="small">ケージ・保温器具・床材などの管理</div></div><button class="btn primary" onclick="openEnvironmentForm()">＋ 環境を編集</button></div><div id="environmentList"></div></section>
 <section id="records" class="screen"><h1>飼育記録</h1><div class="card"><label class="field">個体</label><select id="recordPetFilter" onchange="renderRecords()"></select><label class="field">記録の種類</label><select id="recordTypeFilter" onchange="renderRecords()"><option value="">すべて</option><option>測定</option><option value="給餌">ごはん</option><option>脱皮</option><option>排泄</option><option>温度</option><option>湿度</option><option>お掃除</option><option>健康・通院</option><option>その他</option></select></div><div id="recordList"></div></section>
 <section id="calendar" class="screen"><h1>カレンダー</h1><div class="card"><label class="field" for="calendarBaseFilter">拠点</label><select id="calendarBaseFilter" onchange="selectCalendarBase(this.value)"></select><div id="calendarPetTabs" class="pet-tabs" role="tablist" aria-label="カレンダーの個体"></div><div class="calendar-legend"><span>🍽️ 給餌</span><span>🐍 脱皮</span><span>💩 排泄</span><span>⚖️ 測定</span><span>🌡️ 温湿度</span><span>🩺 健康</span><span>🎂 誕生日</span><span>🏠 お迎え日</span></div><div class="row"><button class="btn" onclick="changeMonth(-1)">‹</button><strong id="monthTitle"></strong><button class="btn" onclick="changeMonth(1)">›</button></div><div id="calendarGrid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px"></div></div></section>
@@ -914,7 +961,35 @@ function renderHome(){
   </div></div></div>`
  })():''
 }
-function renderPets(){const viewer=isSharedViewer();const add=$('addPetButton');if(add)add.hidden=viewer;$('petList').innerHTML=db.pets.length?db.pets.map(p=>`<div class="card petrow"><button type="button" class="avatar profile-photo-button" onclick="openPetPhotoEditor('${p.id}')" aria-label="${esc(p.name)}のプロフィール写真を編集">${p.photo?`<img src="${p.photo}" alt="">`:'🐍'}</button><div style="flex:1"><b>${esc(p.name)}</b><div class="small">${esc(p.species)} · ${esc(p.sex)} · ${esc(p.base||'東神奈川')}</div><div class="small pet-arrival">お迎え日：<span>${esc(p.arrival||'未登録')}</span></div></div>${viewer?'':`<button class="btn" onclick="openPetForm('${p.id}')">編集</button><button class="btn ghost danger" onclick="deletePet('${p.id}')">削除</button>`}</div>`).join(''):'<div class="empty">個体を登録してください</div>'}
+function renderPets(){
+ const filter=$('petBaseFilter');
+ const selected=filter?.value||'';
+ if(filter)baseOptions(filter,selected);
+ const pets=petsForBase(filter?.value||'');
+ const el=$('petList');
+ if(!pets.length){el.innerHTML='<div class="empty">この拠点には個体が登録されていません。</div>';return;}
+ const latestMeasure=petId=>db.records.filter(r=>r.petId===petId&&(r.type==='測定'||r.type==='体重'||r.type==='長さ')&&(r.fields?.fWeight||r.fields?.fLength)).sort((a,b)=>new Date(b.date||0)-new Date(a.date||0))[0];
+ el.innerHTML=pets.map(p=>{
+  const m=latestMeasure(p.id), mf=m?.fields||{};
+  const measure=[mf.fWeight?`⚖ ${esc(mf.fWeight)} g`:'',mf.fLength?`📏 ${esc(mf.fLength)} cm`:'' ].filter(Boolean).join('　');
+  const meta=[p.species||'種類未登録',p.morph||''].filter(Boolean).map(esc).join(' · ');
+  return `<article class="card petroster-card">
+   <button type="button" class="petroster-photo profile-photo-button" onclick="event.stopPropagation();openPetPhotoEditor('${p.id}')" aria-label="${esc(p.name)}のプロフィール写真を編集">
+    ${p.photo?`<img src="${p.photo}" alt="${esc(p.name)}" loading="lazy" decoding="async">`:'<span aria-hidden="true">🐍</span>'}
+   </button>
+   <button type="button" class="petroster-main" onclick="openPetForm('${p.id}')" aria-label="${esc(p.name)}の個体情報を編集">
+    <span class="petroster-name">${esc(p.name)}</span>
+    <span class="petroster-species">${meta||'種類未登録'}</span>
+    <span class="petroster-details">${p.arrival?`お迎え日 ${esc(p.arrival)}`:'お迎え日 未登録'}${measure?`　<span class="petroster-measure">${measure}</span>`:''}</span>
+   </button>
+   <div class="petroster-side">
+    <span class="petroster-sex ${p.sex==='♀'?'female':p.sex==='♂'?'male':''}">${p.sex==='♀'?'♀':p.sex==='♂'?'♂':'—'}</span>
+    <span class="petroster-base"><span aria-hidden="true">●</span> ${esc(p.base||'東神奈川')}</span>
+    <span class="petroster-edit-hint">タップして編集</span>
+   </div>
+  </article>`;
+ }).join('');
+}
 function deletePet(id){if(confirm('個体と関連する記録・予定を削除しますか？')){db.pets=db.pets.filter(p=>p.id!==id);db.records=db.records.filter(r=>r.petId!==id);db.events=db.events.filter(e=>e.petId!==id);save()}}
 function renderUpcoming(){
  const today=new Date();today.setHours(0,0,0,0);
