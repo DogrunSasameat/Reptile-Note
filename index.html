@@ -278,6 +278,11 @@ button,select,.date-open-btn{min-height:42px}
 }
 
 .detail-topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.pet-detail-heading{display:flex;align-items:center;gap:14px;margin:8px 0 16px}.pet-detail-heading h1{margin:0 0 4px}.detail-avatar{width:76px;height:76px;display:grid;place-items:center;overflow:hidden;border-radius:12px;background:#26334e;font-size:38px}.detail-avatar img{width:100%;height:100%;object-fit:contain}.pet-detail-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0 16px;padding:5px;border:1px solid var(--border);border-radius:12px;background:var(--panel)}.pet-detail-tabs button{padding:11px 6px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-weight:750}.pet-detail-tabs button.active{background:#d8ff76;color:#18243a;box-shadow:0 2px 0 #8eae3d}.pet-detail-panel[hidden]{display:none!important}.detail-info-card .listitem{display:flex;flex-direction:column;gap:4px;padding:10px 0;border-bottom:1px solid var(--border)}.detail-info-card .listitem:last-child{border-bottom:0}.petroster-card{cursor:pointer}.petroster-card:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+
+/* Per-pet pixel art assets: assets/pet-icons/<pet-id>.png */
+.petroster-photo .pet-icon-art,.petroster-photo .pet-icon-fallback{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.detail-avatar .pet-icon-art,.detail-avatar .pet-icon-fallback{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.petroster-photo .pet-icon-fallback[hidden],.detail-avatar .pet-icon-fallback[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -905,6 +910,11 @@ const HOME_TILES=[['age','年齢'],['arrival','お迎えからの日数'],['meas
 function openTileSettings(){if(!db.homeTileVisibility)db.homeTileVisibility={};$('tileSwitches').innerHTML=HOME_TILES.map(([key,label])=>`<div class="switch-row"><span>${label}</span><label class="switch"><input type="checkbox" ${db.homeTileVisibility[key]!==false?'checked':''} onchange="setHomeTile('${key}',this.checked)"><span class="switch-track"></span></label></div>`).join('');$('tileDialog').showModal()}
 function setHomeTile(key,visible){if(!db.homeTileVisibility)db.homeTileVisibility={};db.homeTileVisibility[key]=visible;localStorage.setItem(KEY,JSON.stringify(db));renderHome()}
 function selectHomePet(id){db.homeSelectedPetId=id;localStorage.setItem(KEY,JSON.stringify(db));renderHome()}
+function petPixelIconMarkup(p, className=''){
+ const iconSrc=`./assets/pet-icons/${encodeURIComponent(String(p.id))}.png`;
+ const fallback=p.photo?`<img class="pet-icon-fallback" src="${esc(p.photo)}" alt="" loading="lazy" decoding="async" hidden>`:`<span class="pet-icon-fallback" hidden aria-hidden="true">🐍</span>`;
+ return `<img class="${className}" src="${iconSrc}" alt="${esc(p.name)}のドット絵" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false">${fallback}`;
+}
 function renderHome(){
  const filter=$('homeBaseFilter');baseOptions(filter,homeBase);const pets=petsForBase(homeBase),el=$('homePetRoster');
  if(!pets.length){el.innerHTML='<div class="empty">この拠点には個体が登録されていません。</div>';return;}
@@ -912,7 +922,7 @@ function renderHome(){
   const m=db.records.filter(r=>r.petId===p.id&&['測定','体重','長さ'].includes(r.type)&&(r.fields?.fWeight||r.fields?.fLength)).sort((a,b)=>new Date(b.date||0)-new Date(a.date||0))[0],f=m?.fields||{};
   const base=p.base||'東神奈川',baseClass=base==='町田'?'machida':'higashikanagawa';
   return `<article class="card petroster-card" role="button" tabindex="0" onclick="openPetDetail('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPetDetail('${p.id}')}">
-   <span class="petroster-photo">${p.photo?`<img src="${p.photo}" alt="" loading="lazy" decoding="async">`:'🐍'}</span>
+   <span class="petroster-photo">${petPixelIconMarkup(p,'pet-icon-art')}</span>
    <span class="petroster-main"><span class="petroster-name">${esc(p.name)}</span><span class="petroster-species">${esc(p.species||'種類未登録')}</span>${p.morph?`<span class="petroster-morph">${esc(p.morph)}</span>`:''}<span class="petroster-details">${p.arrival?`お迎え日 ${esc(p.arrival)}`:'お迎え日 未登録'}${f.fWeight?`　⚖ ${esc(f.fWeight)} g`:''}${f.fLength?`　📏 ${esc(f.fLength)} cm`:''}</span></span>
    <span class="petroster-side"><span class="petroster-sex ${p.sex==='♀'?'female':p.sex==='♂'?'male':''}">${p.sex==='♀'?'♀':p.sex==='♂'?'♂':'—'}</span><span class="petroster-base ${baseClass}">● ${esc(base)}</span><span class="petroster-edit-hint">詳細を見る　›</span></span></article>`;
  }).join('');
@@ -921,7 +931,7 @@ function openPetDetail(id){if(!db.pets.some(p=>p.id===id))return;db.activePetDet
 function selectPetDetailTab(tab){db.petDetailTab=tab;renderPetDetail()}
 function renderPetDetail(){
  const p=db.pets.find(x=>x.id===db.activePetDetailId);if(!p)return;
- $('petDetailHeading').innerHTML=`<div class="detail-avatar">${p.photo?`<img src="${p.photo}" alt="">`:'🐍'}</div><div><h1>${esc(p.name)}</h1><div class="small">${esc(p.species||'種類未登録')}${p.morph?' · '+esc(p.morph):''}</div></div>`;
+ $('petDetailHeading').innerHTML=`<div class="detail-avatar">${petPixelIconMarkup(p,'pet-icon-art')}</div><div><h1>${esc(p.name)}</h1><div class="small">${esc(p.species||'種類未登録')}${p.morph?' · '+esc(p.morph):''}</div></div>`;
  $('petDetailBase').textContent=p.base||'東神奈川';
  document.querySelectorAll('[data-pet-tab]').forEach(b=>{const active=b.dataset.petTab===(db.petDetailTab||'overview');b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active))});
  ['overview','profile','management'].forEach(t=>{$('petDetail'+t[0].toUpperCase()+t.slice(1)).hidden=(db.petDetailTab||'overview')!==t});

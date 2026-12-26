@@ -7,3 +7,7 @@ REPTILE NOTE v0.5.4 — bottom navigation and compact roster details
 - Service Worker cache versionを更新。
 
 GitHub Pagesの公開ファイルをこのフォルダの内容で上書きしてください。Supabase API・SQLの変更はありません。
+
+
+## 個体ごとのドット絵
+`assets/pet-icons/` に個体IDと同じ名前のPNGを配置すると、ホーム一覧と個体詳細ヘッダーの両方に表示します。詳しくは同フォルダの `README_画像の追加方法.txt` を参照してください。画像がない個体は従来のプロフィール写真にフォールバックします。
